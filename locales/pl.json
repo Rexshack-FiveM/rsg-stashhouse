@@ -45,5 +45,6 @@
   "err_cooldown": "Najpierw się przyczaj. Następny napad możliwy za %s min.",
   "err_guards": "Najpierw rozpraw się z dilerami.",
   "err_code": "Zła kombinacja.",
+  "err_job": "Nie możesz tego robić na służbie.",
   "err_access": "Nie masz do tego uprawnień."
 }

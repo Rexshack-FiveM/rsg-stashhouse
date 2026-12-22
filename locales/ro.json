@@ -45,5 +45,6 @@
   "err_cooldown": "Stai mai întâi ascuns. Poți jefui din nou în %s min.",
   "err_guards": "Ocupă-te mai întâi de dealeri.",
   "err_code": "Combinație greșită.",
+  "err_job": "Nu poți face asta în timpul serviciului.",
   "err_access": "Nu ai voie să faci asta."
 }

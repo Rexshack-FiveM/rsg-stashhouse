@@ -24,6 +24,7 @@ To try it: `/stashhouse 1` (up to 25, permission `rsg.admin`) opens that house, 
 See DOCS.md for details.
 
 ## Police and reputation
+- **On duty:** police and medics cannot start a raid or take the package (`Config.BlockedJobs`). They can go into a raid that is going on.
 - **Police alert:** everybody working as police is told which area a break-in happens in. Turn it off with `Config.PoliceAlert = false`.
 - **Reputation:** a finished raid gives the one who brings the package away 5 Street points and takes 5 Citizen points, when rsg-reputation is running. Change it with `Config.Reputation`, or set it to `false`.
 

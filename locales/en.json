@@ -45,5 +45,6 @@
   "err_cooldown": "Lie low first. You can raid again in %s min.",
   "err_guards": "Deal with the dealers first.",
   "err_code": "Wrong combination.",
+  "err_job": "You cannot do that while you are on duty.",
   "err_access": "You are not allowed to do that."
 }

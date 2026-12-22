@@ -45,5 +45,6 @@
   "err_cooldown": "Hou je eerst gedeisd. Je kunt over %s min. weer een inval doen.",
   "err_guards": "Reken eerst af met de dealers.",
   "err_code": "Verkeerde combinatie.",
+  "err_job": "Dat kan niet terwijl je dienst hebt.",
   "err_access": "Dat mag je niet."
 }

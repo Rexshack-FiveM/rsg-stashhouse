@@ -6,6 +6,7 @@ Config.ReopenMinutes = 10    -- minutes after a robbed house closed before the n
 Config.BlipRange = 800.0     -- an open house shows on the map within this many metres (false: never, players have to find them)
 Config.Blip = { sprite = 40, colour = 47, scale = 0.8 }
 
+Config.BlockedJobs = { 'police', 'ambulance' } -- whoever is working one of these cannot start a raid or take the package; they can go into one that is going on
 Config.PlayerCooldown = 30   -- minutes before the same character can start another raid. Helping in someone else's is always possible
 Config.RaidMinutes = 30      -- after this long everybody is put outside and the house closes
 Config.EmptySeconds = 300    -- a raid nobody is inside of any more ends after this long

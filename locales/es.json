@@ -45,5 +45,6 @@
   "err_cooldown": "Pasa desapercibido primero. Podrás asaltar otra en %s min.",
   "err_guards": "Ocúpate primero de los traficantes.",
   "err_code": "Combinación incorrecta.",
+  "err_job": "No puedes hacer eso estando de servicio.",
   "err_access": "No tienes permiso para hacer eso."
 }

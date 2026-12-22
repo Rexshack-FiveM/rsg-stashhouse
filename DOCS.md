@@ -37,6 +37,7 @@ The carrier has to be `EscapeDistance` metres from the house within `EscapeMinut
 |---|---|
 | `OpenHouses`, `ReopenMinutes` | How many houses are open at once and how soon the next one opens |
 | `BlipRange`, `Blip` | Map icon of open houses. `false`: never shown |
+| `BlockedJobs` | Who works one of these jobs (police and ambulance) cannot start a raid, open the safe or take the package. They can still go into a raid that is going on |
 | `PlayerCooldown`, `RaidMinutes`, `EmptySeconds` | Timers |
 | `UseTarget`, `DoorDistance`, `Reach` | rsg-target or prompts, and distances in metres |
 | `Guards` | Dealers: number (1 to 5), health, accuracy, weapons, seconds before they attack |

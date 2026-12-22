@@ -13,6 +13,9 @@ local cooldown = {}                    -- [citizenid] = time of the last raid
 local reopenAt = {}                    -- times at which another house opens
 local nextId = 0
 
+local blocked = {}
+for _, job in ipairs(Config.BlockedJobs) do blocked[job] = true end
+
 local MODELS = {}
 for _, h in ipairs(Config.Houses) do
     for _, g in ipairs(h.guards) do MODELS[joaat(g[1]) & 0xFFFFFFFF] = 1 end
@@ -22,6 +25,10 @@ end
 
 local function fail(err) return { ok = false, err = err } end
 local function notify(src, key, kind, icon, ...) core:Notify(src, { description = L(key, ...), type = kind, icon = icon or 'lock' }) end
+local function onDuty(src)
+    local job = core:GetJob(src)
+    return job ~= nil and blocked[job.name] == true
+end
 local function flat(a, b) return #(vector2(a.x, a.y) - vector2(b.x, b.y)) end
 local function posOf(src)
     local ped = GetPlayerPed(src)
@@ -129,6 +136,7 @@ Callback.register('breach', function(src, house)
     if not ped or GetPlayerRoutingBucket(src) ~= 0 or not near(src, def.door, Config.DoorDistance) or GetVehiclePedIsIn(ped, false) ~= 0 then return fail('err_door') end
     if not r then
         if not open[house] then return fail('err_closed') end
+        if onDuty(src) then return fail('err_job') end
         local wait = (cooldown[cid] or 0) + Config.PlayerCooldown * 60 - now
         if wait > 0 then return { ok = false, err = 'err_cooldown', arg = math.ceil(wait / 60) } end
         cooldown[cid] = now
@@ -172,7 +180,7 @@ local function takeEntities(src, nets, max, bucket, at, range)
     if type(nets) ~= 'table' or #nets < 1 or #nets > max then return end
     local ents, list, seen = {}, {}, {}
     for i = 1, #nets do
-        local net, ent, tries = int(nets[i], 1, 65535), 0, 0
+        local net, ent, tries = int(nets[i], 1, 65535), nil, 0
         if not net or seen[net] then return end
         seen[net] = true
         repeat
@@ -227,6 +235,7 @@ end
 Callback.register('safe', function(src, a, b, c)
     local r = raidOf(src)
     if not r or r.stage == 'guards' then return fail('err_guards') end
+    if onDuty(src) then return fail('err_job') end
     if r.opened or not near(src, Config.Houses[r.house].safe, Config.Reach) then return fail('err_generic') end
     local code, now = CODES[r.code], GetGameTimer()
     if r.triedAt and now - r.triedAt < 1000 then return fail('err_code') end
@@ -240,6 +249,7 @@ end)
 Callback.register('take', function(src)
     local r = raidOf(src)
     if not r or not r.opened or r.carrier or r.robbed or not near(src, Config.Houses[r.house].safe, Config.Reach) then return fail('err_generic') end
+    if onDuty(src) then return fail('err_job') end
     return takePackage(src, r)
 end)
 

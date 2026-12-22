@@ -45,5 +45,6 @@
   "err_cooldown": "Tauch erst unter. Der nächste Überfall geht in %s Min.",
   "err_guards": "Kümmere dich erst um die Dealer.",
   "err_code": "Falsche Kombination.",
+  "err_job": "Das geht nicht, während du im Dienst bist.",
   "err_access": "Das darfst du nicht."
 }
