@@ -301,12 +301,12 @@ local function pay(src)
     end
     local got = {}
     if GetResourceState('rsg-inventory') == 'started' then
-        for _, it in ipairs(Config.Items) do
-            if math.random(100) <= it.chance then
-                local n = math.random(it.min, it.max)
-                if exports['rsg-inventory']:AddItem(src, it.name, n) then got[#got + 1] = ('%dx %s'):format(n, it.name) end
-            end
+        local function give(it)
+            local n = math.random(it.min, it.max)
+            if exports['rsg-inventory']:AddItem(src, it.name, n) then got[#got + 1] = ('%dx %s'):format(n, it.name) end
         end
+        for _, it in ipairs(Config.Items) do if math.random(100) <= it.chance then give(it) end end
+        if #Config.Goods > 0 then give(Config.Goods[math.random(#Config.Goods)]) end
     end
     if #got > 0 then notify(src, 'paid_items', 'info', 'star') end
     reputation(src)

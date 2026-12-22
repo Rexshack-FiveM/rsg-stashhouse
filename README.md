@@ -11,7 +11,7 @@ Stash house raids: an illegal way to make money, alone or with friends. The 25 h
 5. **Crack the safe.** `W` and `S` turn (hold to go faster), `A` and `D` choose the number, `Enter` or the left mouse button tries, `Backspace` or the right mouse button stops.
 6. **Get out and get away.** The gang comes after whoever has the package. Get it 300 metres from the house and you are paid.
 
-The package is worth $350 to $650 in cash, some 9 mm ammo and, now and then, a suppressor. Whoever carries it gets all of it, so agree on the split first. If you are knocked out outside, it is gone. If you are knocked out inside, a friend can pick it up at the safe.
+The package is worth $350 to $650 in cash, some 9 mm ammo, now and then a suppressor, and, when rsg-streetdealer runs, 4 to 14 bags of one drug to sell to a street dealer. Whoever carries it gets all of it, so agree on the split first. If you are knocked out outside, it is gone. If you are knocked out inside, a friend can pick it up at the safe.
 
 ## Install
 1. Requires rsg-core 2.11.8 or newer (it adds the Discord channel). rsg-target, rsg-inventory, rsg-economy, rsg-reputation (1.2.3 adds the text) and rsg-anticheat are used when they run. Add `ensure rsg-stashhouse` to server.cfg after rsg-core.
@@ -34,3 +34,6 @@ Logged: break-ins (`Config.LogBreakIn`), finished raids with pay and items (`Con
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+## 1.1.0: goods for the street dealers
+Every package also holds one kind of drug: 8 to 14 weed or acid, 5 to 8 meth, or 4 to 6 cocaine (`Config.Goods`, `{}` for none). The items come from rsg-streetdealer. Without that resource nothing changes.

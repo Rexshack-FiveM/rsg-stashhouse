@@ -44,6 +44,13 @@ Config.Items = {
     { name = 'ammo_9', min = 10, max = 24, chance = 100 },
     { name = 'at_suppressor', min = 1, max = 1, chance = 10 },
 }
+-- Drugs for the street dealers: every package holds one kind, picked at random. rsg-streetdealer adds these items; without it there are none.
+Config.Goods = {
+    { name = 'weed_bag', min = 8, max = 14 },
+    { name = 'acid_tabs', min = 8, max = 14 },
+    { name = 'meth_bag', min = 5, max = 8 },
+    { name = 'coke_bag', min = 4, max = 6 },
+}
 
 -- Reputation for a finished raid (needs rsg-reputation): points per track. Negative numbers take reputation away. false for none.
 Config.Reputation = { street = 5, citizen = -5 }

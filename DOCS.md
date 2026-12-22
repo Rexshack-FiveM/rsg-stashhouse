@@ -6,7 +6,7 @@
 Raids on 25 stash houses. The server decides which houses are open, who is inside, whether the dealers are dead, what the combination is, who has the package and what it pays. The client shows the basement, the animations and the panel, and one player's game runs the dealers.
 
 ## Requirements
-rsg-core 2.11.8 or newer (Discord channel `stashhouse`). Optional: rsg-ipl (loads the basement; this resource also asks for it), rsg-target (without it a prompt and the E key are used), rsg-inventory (items), rsg-economy, rsg-reputation, rsg-anticheat.
+rsg-core 2.11.8 or newer (Discord channel `stashhouse`). Optional: rsg-ipl (loads the basement; this resource also asks for it), rsg-target (without it a prompt and the E key are used), rsg-inventory (items), rsg-streetdealer (buys the drugs), rsg-economy, rsg-reputation, rsg-anticheat.
 
 ## A raid
 | Stage | What happens |
@@ -28,6 +28,7 @@ The carrier has to be `EscapeDistance` metres from the house within `EscapeMinut
 ## Pay
 - A random amount from `Config.Pay`, times rsg-economy's fare multiplier, to `Config.PayTo`. Ledger reason: `crime:stashhouse`.
 - `Config.Items`: `chance` is in percent. No new items are added; the defaults are the existing `ammo_9` and `at_suppressor`.
+- `Config.Goods`: one entry is picked at random for every package. The items are added by rsg-streetdealer and sold there; when they do not exist, nothing is given.
 - `PlayerCooldown` counts from the break-in, for the character who starts a raid. Joining is always possible.
 
 ## Configuration
@@ -41,7 +42,7 @@ The carrier has to be `EscapeDistance` metres from the house within `EscapeMinut
 | `Guards` | Dealers: number (1 to 5), health, accuracy, weapons, seconds before they attack |
 | `Chase` | The gang: on or off, cars (1 or 2), health, accuracy, weapons, delay |
 | `EscapeDistance`, `EscapeMinutes` | Getting away |
-| `Pay`, `PayTo`, `Items` | What the package is worth |
+| `Pay`, `PayTo`, `Items`, `Goods` | What the package is worth |
 | `Reputation` | Points per track for whoever is paid, negative to take them (`{ street = 5, citizen = -5 }`), or `false`. Needs rsg-reputation 1.2.3 |
 | `PoliceAlert`, `PoliceJob` | Tell everybody working that job which area a break-in happens in (on) |
 | `Ace`, `TestCommand` | Staff command and its permission |
