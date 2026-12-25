@@ -46,5 +46,6 @@
   "err_guards": "Ocupă-te mai întâi de dealeri.",
   "err_code": "Combinație greșită.",
   "err_job": "Nu poți face asta în timpul serviciului.",
+  "err_cuffed": "Nu poți face asta cu cătușe.",
   "err_access": "Nu ai voie să faci asta."
 }

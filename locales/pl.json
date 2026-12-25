@@ -46,5 +46,6 @@
   "err_guards": "Najpierw rozpraw się z dilerami.",
   "err_code": "Zła kombinacja.",
   "err_job": "Nie możesz tego robić na służbie.",
+  "err_cuffed": "Nie możesz tego zrobić w kajdankach.",
   "err_access": "Nie masz do tego uprawnień."
 }

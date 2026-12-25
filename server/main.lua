@@ -29,6 +29,12 @@ local function onDuty(src)
     local job = core:GetJob(src)
     return job ~= nil and blocked[job.name] == true
 end
+-- In handcuffs or in prison (rsg-police).
+local function held(src)
+    if GetResourceState('rsg-police') ~= 'started' then return false end
+    local ok, yes = pcall(function() return exports['rsg-police']:IsCuffed(src) or exports['rsg-police']:IsJailed(src) end)
+    return ok and yes == true
+end
 local function flat(a, b) return #(vector2(a.x, a.y) - vector2(b.x, b.y)) end
 local function posOf(src)
     local ped = GetPlayerPed(src)
@@ -130,6 +136,7 @@ Callback.register('breach', function(src, house)
     house = int(house, 1, #Config.Houses)
     local cid = core:GetCitizenId(src)
     if not house or not cid or core:IsDead(src) or inside[src] then return fail('err_generic') end
+    if held(src) then return fail('err_cuffed') end
     if runs[src] then return fail('err_carrying') end
     local def, r, now = Config.Houses[house], raids[house], os.time()
     local _, ped = posOf(src)
@@ -257,6 +264,15 @@ Callback.register('leave', function(src)
     local house = inside[src]
     local r = raids[house or 0]
     if not house or core:IsDead(src) or not near(src, C.exit, Config.Reach) then return fail('err_generic') end
+    if held(src) then return fail('err_cuffed') end
+    if r and onDuty(src) then -- whoever is cuffed and next to the officer comes along
+        local pos, along = posOf(src), {}
+        for other in pairs(r.members) do
+            local p = other ~= src and held(other) and posOf(other)
+            if p and pos and #(p - pos) < 5.0 then along[#along + 1] = other end
+        end
+        for _, other in ipairs(along) do leave(other, 'out') end
+    end
     local carries = r and r.carrier == src and not r.robbed
     if carries then r.robbed = true end
     leave(src, 'door')

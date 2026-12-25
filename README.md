@@ -38,3 +38,6 @@ Logged: break-ins (`Config.LogBreakIn`), finished raids with pay and items (`Con
 
 ## 1.1.0: goods for the street dealers
 Every package also holds one kind of drug: 8 to 14 weed or acid, 5 to 8 meth, or 4 to 6 cocaine (`Config.Goods`, `{}` for none). The items come from rsg-streetdealer. Without that resource nothing changes.
+
+## 1.2.1: fixes
+- Somebody in handcuffs (rsg-police) cannot walk out of or into a stash house. When an officer leaves, whoever is cuffed and within 5 metres comes along; a package they carried stays in the house.

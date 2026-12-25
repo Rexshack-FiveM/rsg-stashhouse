@@ -79,3 +79,6 @@ Events: `breakin`, `paid`, `lost`, `admin` (`Config.LogBreakIn`, `LogPaid`, `Log
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
+
+## 1.2.1: fixes
+- Somebody in handcuffs (rsg-police) cannot walk out of or into a stash house. When an officer leaves, whoever is cuffed and within 5 metres comes along; a package they carried stays in the house.

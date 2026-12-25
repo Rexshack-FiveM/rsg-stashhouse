@@ -46,5 +46,6 @@
   "err_guards": "Cuide dos traficantes primeiro.",
   "err_code": "Combinação errada.",
   "err_job": "Você não pode fazer isso em serviço.",
+  "err_cuffed": "Você não pode fazer isso algemado.",
   "err_access": "Você não tem permissão para fazer isso."
 }

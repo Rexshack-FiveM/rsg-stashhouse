@@ -46,5 +46,6 @@
   "err_guards": "Ocúpate primero de los traficantes.",
   "err_code": "Combinación incorrecta.",
   "err_job": "No puedes hacer eso estando de servicio.",
+  "err_cuffed": "No puedes hacer eso con las esposas puestas.",
   "err_access": "No tienes permiso para hacer eso."
 }

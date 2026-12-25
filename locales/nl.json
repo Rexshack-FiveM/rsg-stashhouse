@@ -46,5 +46,6 @@
   "err_guards": "Reken eerst af met de dealers.",
   "err_code": "Verkeerde combinatie.",
   "err_job": "Dat kan niet terwijl je dienst hebt.",
+  "err_cuffed": "Dat kan niet met handboeien om.",
   "err_access": "Dat mag je niet."
 }

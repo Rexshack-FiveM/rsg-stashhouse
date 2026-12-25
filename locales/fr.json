@@ -46,5 +46,6 @@
   "err_guards": "Occupez-vous d'abord des dealers.",
   "err_code": "Mauvaise combinaison.",
   "err_job": "Tu ne peux pas faire ça en service.",
+  "err_cuffed": "Tu ne peux pas faire ça avec des menottes.",
   "err_access": "Vous n'avez pas le droit de faire cela."
 }

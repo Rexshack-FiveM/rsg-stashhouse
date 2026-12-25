@@ -46,5 +46,6 @@
   "err_guards": "Kümmere dich erst um die Dealer.",
   "err_code": "Falsche Kombination.",
   "err_job": "Das geht nicht, während du im Dienst bist.",
+  "err_cuffed": "Das geht nicht in Handschellen.",
   "err_access": "Das darfst du nicht."
 }
